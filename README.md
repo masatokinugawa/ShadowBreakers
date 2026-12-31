@@ -279,9 +279,9 @@ DOM node-level access
 Chrome
 
 ### Notes
-* The iframe needs a `name` when it is inserted. If it has no `name` but sends a message to the page, `event.source` can be used instead of `window.open()`.
-* If the iframe is cross-origin, navigate it to `about:blank` first (`window.open('about:blank', 'inner')`). This does not work on an iframe with `sandbox` and without `allow-same-origin`.
-* Also discussed in [WICG/webcomponents#507](https://github.com/WICG/webcomponents/issues/507).
+* The iframe needs a `name`. If it has no `name` but sends a message to the page, `event.source` can be used.
+* If the iframe is cross-origin, navigate it to `about:blank` first.
+* Discussed in [WICG/webcomponents#507](https://github.com/WICG/webcomponents/issues/507).
 
 ## CustomElementRegistry.prototype.define
 ```js
@@ -301,9 +301,6 @@ DOM node-level access
 ### Affected browsers
 Chrome
 
-### Notes
-* A Shadow DOM with its own `customElementRegistry` is not affected.
-
 ## Event.prototype.target
 ```js
 // Click the secret text inside Shadow area
@@ -320,10 +317,6 @@ DOM node-level access
 
 ### Affected browsers
 Chrome < 160
-
-### Notes
-* `DOMActivate` is dispatched after the `click` event, while `clickEvent.target` still holds the original target.
-* Any clickable element in the Shadow DOM works, unless the click is canceled with `preventDefault()`.
 
 ## MouseEvent.prototype.relatedTarget
 ```js
@@ -347,9 +340,6 @@ DOM node-level access
 
 ### Affected browsers
 Chrome < 160
-
-### Notes
-* `relatedTarget` is not retargeted because the host is moved to another document between the two events.
 
 ## Range.prototype.expand
 ```js
